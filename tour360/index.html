@@ -3,7 +3,7 @@
 <title>ريسبشن 360</title>
 <meta name="description" content="جولة 360 داخل الشقة: الصالون والتلفزيون والسفرة والمدخل والطرقة">
 <meta property="og:title" content="ريسبشن 360"><meta property="og:description" content="جولة 360 داخل الشقة">
-<meta property="og:type" content="website"><meta property="og:image" content="https://ozil261295-sys.github.io/reception/tour360/cover.jpg?v=2">
+<meta property="og:type" content="website"><meta property="og:image" content="https://ozil261295-sys.github.io/reception/tour360/cover.jpg?v=3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#1d130c;--ink:#f3e9dc;--led:#ffc98a;--wood:#3a2517}
@@ -34,7 +34,7 @@ const S={
 entrance:{head:42,start:30,links:[['salon',11.7,-9,'الصالون',140],['corridor',80,-2,'الطرقة',285]]},
 salon:{head:180,start:140,links:[['entrance',191.7,-7,'باب الشقة والسفرة',322],['corridor',170,-3,'الطرقة',285]]},
 corridor:{head:0,start:285,links:[['entrance',4,-22,'السفرة وباب الشقة',322],['salon',-9,-6,'الصالون',140]]}};
-const V='-v2';let cur='',yaw=0,pit=-3,fov=80,ready=false,pend=0,hots=[],busy=0;const got={};
+const F={entrance:'entrance-v2',salon:'salon-v3',corridor:'corridor-v2'};let cur='',yaw=0,pit=-3,fov=80,ready=false,pend=0,hots=[],busy=0;const got={};
 const g=c.getContext('webgl');
 if(!g)msg.textContent='المتصفح ده مش بيدعم العرض التفاعلي (WebGL).';else{
 const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},p=g.createProgram();
@@ -54,12 +54,12 @@ const put=im=>{const tw=Math.min(im.naturalWidth,g.getParameter(g.MAX_TEXTURE_SI
 const get=src=>got[src]??=new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>{delete got[src];no()};im.src=src});
 const go=async(k,arrive)=>{if(k===cur||busy)return;busy=1;const first=!cur;if(!first)v.classList.add('go');
  for(const b of document.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',b.dataset.k===k);
- const small=get(k+V+'-small.jpg');if(!first)await new Promise(r=>setTimeout(r,330));
+ const small=get(F[k]+'-small.jpg');if(!first)await new Promise(r=>setTimeout(r,330));
  try{const im=await small;for(const[b]of hots)b.remove();cur=k;const s=S[k];yaw=(arrive??s.start)-s.head;pit=-3;fov=k==='corridor'?92:80;put(im);
  hots=s.links.map(([to,hd,pt,label,ar])=>{const b=document.createElement('button');b.className='hot';b.setAttribute('aria-label','روح إلى '+label);b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 27 24 16l11 11M13 36l11-11 11 11" fill="none" stroke="#3a2517" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';b.lastChild.textContent=label;b.onclick=()=>go(to,ar);b.onpointerdown=e=>e.stopPropagation();v.append(b);return[b,hd,pt]});draw();
  }catch{msg.textContent='الصورة مفتحتش. حدّث الصفحة.'}
  v.classList.remove('go');busy=0;
- get(k+V+'.jpg').then(im=>{if(cur===k)put(im);for(const[t]of S[k].links)get(t+V+'-small.jpg').catch(()=>{})}).catch(()=>{})};
+ get(F[k]+'.jpg').then(im=>{if(cur===k)put(im);for(const[t]of S[k].links)get(F[t]+'-small.jpg').catch(()=>{})}).catch(()=>{})};
 for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>go(b.dataset.k);
 const pts=new Map();let gap=0;
 v.onpointerdown=e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);v.setPointerCapture(e.pointerId);gap=0};
